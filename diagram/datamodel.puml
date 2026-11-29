@@ -1,0 +1,41 @@
+@startuml
+entity User {
+  * id : number <generated>
+  --
+  * username : string <unique>
+  * password_hash : string
+  * created_at : datetime
+}
+
+entity Restaurant {
+  * id : number <generated>
+  --
+  * name : string
+    cuisine : string
+  * location : string
+}
+
+entity RestaurantEntry {
+  * id : number <generated>
+  --
+  * user_id : number <FK>
+  * restaurant_id : number <FK>
+    note : string
+    priority : number
+  * created_at : datetime
+}
+
+entity Visit {
+  * id : number <generated>
+  --
+  * entry_id : number <FK>
+  * visited_at : datetime
+    rating : number
+    note : string
+  * created_at : datetime
+}
+
+User "1" -- "0..*" RestaurantEntry
+Restaurant "1" -- "0..*" RestaurantEntry
+RestaurantEntry "1" -- "0..*" Visit
+@enduml
