@@ -1,0 +1,26 @@
+opencollection: 1.0.0
+
+info:
+  name: restaurant-rating-bruno-requests
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: Token
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJpejQ0ZmJ2VV85dDdRc3RQMDRRLVdRIiwic3ViIjoiMyIsImlhdCI6MTc5NTk0NTIwMywiZXhwIjoxNzk1OTQ4ODAzfQ.u7hQO8Z1byqIiygDJrKE1BBzavGFQhMk5DCAc-kShDY
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

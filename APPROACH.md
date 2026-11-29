@@ -38,7 +38,7 @@ I decided to take a different approach that I usually use. I have recently seen 
 
 I will add my instructions doc for claude code to the repo under `INSTRUCTIONS.md` for transparency. 
 
-
+After about 1.5 hour, I have made the Authentication. I am not familiar with Nest.js, so this was a lot of learning for me. I do understand what I have now.
 
 
 
