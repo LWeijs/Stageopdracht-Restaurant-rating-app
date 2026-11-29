@@ -22,7 +22,14 @@ entity RestaurantEntry {
   * restaurant_id : number <FK>
     note : string
     priority : number
+  * status : RestaurantStatus
   * created_at : datetime
+}
+
+enum RestaurantStatus {
+  want_to_visit
+  want_to_visit_again
+  do_not_want_to_visit
 }
 
 entity Visit {
@@ -30,7 +37,7 @@ entity Visit {
   --
   * entry_id : number <FK>
   * visited_at : datetime
-    rating : number
+    rating : integer <1-5>
     note : string
   * created_at : datetime
 }
@@ -38,4 +45,5 @@ entity Visit {
 User "1" -- "0..*" RestaurantEntry
 Restaurant "1" -- "0..*" RestaurantEntry
 RestaurantEntry "1" -- "0..*" Visit
+RestaurantEntry --> RestaurantStatus
 @enduml

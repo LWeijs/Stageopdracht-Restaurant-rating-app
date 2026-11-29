@@ -1,40 +1,17 @@
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import type { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
-import { PasswordHasher } from '@nestjs/authentication';
 import request from 'supertest';
-import type { App } from 'supertest/types.js';
+import { createTestApp, type TestApp } from './utils/test-app.js';
 
 describe('Auth (e2e)', () => {
-  let app: INestApplication<App>;
-  const dir = mkdtempSync(join(tmpdir(), 'auth-e2e-'));
-  const hasher = new PasswordHasher({ logN: 10 });
+  let t: TestApp;
 
   beforeAll(async () => {
-    process.env.DATABASE_FILE = join(dir, 'test.db');
-    const { AppModule } = await import('../src/app.module.js');
-    const { configureApp } = await import('../src/app.setup.js');
-    const { UsersRepository } = await import('../src/users/users.repository.js');
-
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
-      .overrideProvider(PasswordHasher)
-      .useValue(hasher)
-      .compile();
-    app = moduleRef.createNestApplication();
-    configureApp(app);
-    await app.init();
-
-    await app.get(UsersRepository).create('lucas', await hasher.hash('correct horse'));
+    t = await createTestApp();
+    await t.createUser('lucas', 'correct horse');
   });
 
-  afterAll(async () => {
-    await app.close();
-    rmSync(dir, { recursive: true, force: true });
-  });
+  afterAll(() => t.close());
 
-  const login = (body: object) => request(app.getHttpServer()).post('/auth/login').send(body);
+  const login = (body: object) => request(t.app.getHttpServer()).post('/auth/login').send(body);
 
   describe('POST /auth/login', () => {
     it('returns a bearer token for valid credentials', async () => {
@@ -72,7 +49,7 @@ describe('Auth (e2e)', () => {
     it('returns the user for a valid token', async () => {
       const { body } = await login({ username: 'lucas', password: 'correct horse' }).expect(200);
 
-      const res = await request(app.getHttpServer())
+      const res = await request(t.app.getHttpServer())
         .get('/auth/me')
         .set('Authorization', `Bearer ${body.accessToken}`)
         .expect(200);
@@ -82,11 +59,11 @@ describe('Auth (e2e)', () => {
     });
 
     it('answers 401 without a token', async () => {
-      await request(app.getHttpServer()).get('/auth/me').expect(401);
+      await request(t.app.getHttpServer()).get('/auth/me').expect(401);
     });
 
     it('answers 401 for a forged token', async () => {
-      await request(app.getHttpServer()).get('/auth/me').set('Authorization', 'Bearer not.a.jwt').expect(401);
+      await request(t.app.getHttpServer()).get('/auth/me').set('Authorization', 'Bearer not.a.jwt').expect(401);
     });
   });
 });
