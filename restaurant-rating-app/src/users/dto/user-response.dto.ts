@@ -12,6 +12,10 @@ export class UserResponseDto {
   createdAt: string;
 
   static from(user: PublicUser): UserResponseDto {
-    return { id: user.id, username: user.username, createdAt: user.createdAt.toISOString() };
+    return {
+      id: user.id,
+      username: user.username,
+      createdAt: user.createdAt.toISOString(),
+    };
   }
 }

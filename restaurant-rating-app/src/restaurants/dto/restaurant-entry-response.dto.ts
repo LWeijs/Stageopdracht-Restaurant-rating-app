@@ -32,13 +32,20 @@ export class RestaurantEntryResponseDto {
   @ApiProperty({ enum: RestaurantStatus })
   status: RestaurantStatus;
 
-  @ApiProperty({ type: Number, nullable: true, description: "Average of this user's visit ratings" })
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: "Average of this user's visit ratings",
+  })
   averageRating: number | null;
 
   @ApiProperty({ format: 'date-time' })
   createdAt: string;
 
-  static from(entry: RestaurantEntry, averageRating: number | null): RestaurantEntryResponseDto {
+  static from(
+    entry: RestaurantEntry,
+    averageRating: number | null,
+  ): RestaurantEntryResponseDto {
     const { id, name, location, cuisine } = entry.restaurant;
     return {
       id: entry.id,

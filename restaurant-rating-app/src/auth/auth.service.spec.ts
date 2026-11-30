@@ -8,7 +8,11 @@ import type { PublicUser } from '../users/public-user.js';
 
 describe('AuthService', () => {
   const hasher = new PasswordHasher({ logN: 10 });
-  const user: PublicUser = { id: 7, username: 'lucas', createdAt: new Date('2026-01-01T00:00:00Z') };
+  const user: PublicUser = {
+    id: 7,
+    username: 'lucas',
+    createdAt: new Date('2026-01-01T00:00:00Z'),
+  };
   const users = { findCredentials: vi.fn(), updatePasswordHash: vi.fn() };
   const tokens = { issue: vi.fn() };
   let service: AuthService;
@@ -34,7 +38,10 @@ describe('AuthService', () => {
   describe('login', () => {
     it('issues an access token for valid credentials', async () => {
       users.findCredentials.mockResolvedValue({ user, passwordHash });
-      tokens.issue.mockResolvedValue({ accessToken: 'jwt-token', expiresIn: 3600 });
+      tokens.issue.mockResolvedValue({
+        accessToken: 'jwt-token',
+        expiresIn: 3600,
+      });
 
       await expect(service.login('lucas', 'correct horse')).resolves.toEqual({
         accessToken: 'jwt-token',
@@ -48,14 +55,18 @@ describe('AuthService', () => {
     it('rejects a wrong password', async () => {
       users.findCredentials.mockResolvedValue({ user, passwordHash });
 
-      await expect(service.login('lucas', 'wrong')).rejects.toThrow(UnauthorizedException);
+      await expect(service.login('lucas', 'wrong')).rejects.toThrow(
+        UnauthorizedException,
+      );
       expect(tokens.issue).not.toHaveBeenCalled();
     });
 
     it('rejects an unknown username with the same error as a wrong password', async () => {
       users.findCredentials.mockResolvedValue(null);
 
-      await expect(service.login('nobody', 'correct horse')).rejects.toThrow('Invalid username or password');
+      await expect(service.login('nobody', 'correct horse')).rejects.toThrow(
+        'Invalid username or password',
+      );
       expect(tokens.issue).not.toHaveBeenCalled();
     });
   });

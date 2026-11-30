@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { CurrentUser } from '@nestjs/authentication';
 import {
   ApiBadRequestResponse,
@@ -26,27 +34,42 @@ export class RestaurantsController {
   @Post()
   @ApiCreatedResponse({ type: RestaurantEntryResponseDto })
   @ApiBadRequestResponse({ description: 'Invalid request body' })
-  @ApiConflictResponse({ description: 'The restaurant is already on your list' })
-  create(@CurrentUser() user: PublicUser, @Body() body: CreateRestaurantDto): Promise<RestaurantEntryResponseDto> {
+  @ApiConflictResponse({
+    description: 'The restaurant is already on your list',
+  })
+  create(
+    @CurrentUser() user: PublicUser,
+    @Body() body: CreateRestaurantDto,
+  ): Promise<RestaurantEntryResponseDto> {
     return this.restaurants.create(user.id, body);
   }
 
   @Get()
   @ApiOkResponse({ type: [RestaurantEntryResponseDto] })
-  findAll(@CurrentUser() user: PublicUser): Promise<RestaurantEntryResponseDto[]> {
+  findAll(
+    @CurrentUser() user: PublicUser,
+  ): Promise<RestaurantEntryResponseDto[]> {
     return this.restaurants.findAll(user.id);
   }
 
   @Get('want-to-visit')
-  @ApiOkResponse({ type: [RestaurantEntryResponseDto], description: 'Sorted by priority, highest first' })
-  findWantToVisit(@CurrentUser() user: PublicUser): Promise<RestaurantEntryResponseDto[]> {
+  @ApiOkResponse({
+    type: [RestaurantEntryResponseDto],
+    description: 'Sorted by priority, highest first',
+  })
+  findWantToVisit(
+    @CurrentUser() user: PublicUser,
+  ): Promise<RestaurantEntryResponseDto[]> {
     return this.restaurants.findWantToVisit(user.id);
   }
 
   @Get(':id')
   @ApiOkResponse({ type: RestaurantEntryResponseDto })
   @ApiNotFoundResponse({ description: 'No such entry on your list' })
-  findOne(@CurrentUser() user: PublicUser, @Param('id', ParseIntPipe) id: number): Promise<RestaurantEntryResponseDto> {
+  findOne(
+    @CurrentUser() user: PublicUser,
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<RestaurantEntryResponseDto> {
     return this.restaurants.findOne(user.id, id);
   }
 

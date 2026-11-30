@@ -1,4 +1,13 @@
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  Unique,
+} from 'typeorm';
 import { User } from '../../users/user.entity.js';
 import { RestaurantStatus } from '../restaurant-status.js';
 import { Restaurant } from './restaurant.entity.js';
@@ -30,7 +39,11 @@ export class RestaurantEntry {
   @Column({ type: 'integer', nullable: true })
   priority: number | null;
 
-  @Column({ type: 'simple-enum', enum: RestaurantStatus, default: RestaurantStatus.WantToVisit })
+  @Column({
+    type: 'simple-enum',
+    enum: RestaurantStatus,
+    default: RestaurantStatus.WantToVisit,
+  })
   status: RestaurantStatus;
 
   @CreateDateColumn({ name: 'created_at' })

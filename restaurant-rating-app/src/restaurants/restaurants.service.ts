@@ -10,7 +10,10 @@ import type { RestaurantEntry } from './entities/restaurant-entry.entity.js';
 export class RestaurantsService {
   constructor(private readonly repository: RestaurantsRepository) {}
 
-  async create(userId: number, dto: CreateRestaurantDto): Promise<RestaurantEntryResponseDto> {
+  async create(
+    userId: number,
+    dto: CreateRestaurantDto,
+  ): Promise<RestaurantEntryResponseDto> {
     const restaurant = await this.repository.findOrCreateRestaurant({
       name: dto.name,
       location: dto.location,
@@ -23,12 +26,11 @@ export class RestaurantsService {
       priority: dto.priority ?? null,
       status: dto.status ?? RestaurantStatus.WantToVisit,
     });
-    return this.toResponse(entry);
+    return RestaurantEntryResponseDto.from(entry, null);
   }
 
   async findAll(userId: number): Promise<RestaurantEntryResponseDto[]> {
-    const entries = await this.repository.findEntries(userId);
-    return entries.map((entry) => this.toResponse(entry));
+    return this.withRatings(userId, await this.repository.findEntries(userId));
   }
 
   async findWantToVisit(userId: number): Promise<RestaurantEntryResponseDto[]> {
@@ -36,22 +38,39 @@ export class RestaurantsService {
       status: RestaurantStatus.WantToVisit,
       sortByPriority: true,
     });
-    return entries.map((entry) => this.toResponse(entry));
+    return this.withRatings(userId, entries);
   }
 
-  async findOne(userId: number, id: number): Promise<RestaurantEntryResponseDto> {
+  async findOne(
+    userId: number,
+    id: number,
+  ): Promise<RestaurantEntryResponseDto> {
     const entry = await this.repository.findEntry(userId, id);
     if (!entry) throw new NotFoundException('Restaurant entry not found');
-    return this.toResponse(entry);
+    const [response] = await this.withRatings(userId, [entry]);
+    return response;
   }
 
-  async update(userId: number, id: number, dto: UpdateRestaurantEntryDto): Promise<RestaurantEntryResponseDto> {
+  async update(
+    userId: number,
+    id: number,
+    dto: UpdateRestaurantEntryDto,
+  ): Promise<RestaurantEntryResponseDto> {
     const updated = await this.repository.updateEntry(userId, id, dto);
     if (!updated) throw new NotFoundException('Restaurant entry not found');
     return this.findOne(userId, id);
   }
 
-  private toResponse(entry: RestaurantEntry): RestaurantEntryResponseDto {
-    return RestaurantEntryResponseDto.from(entry, null);
+  private async withRatings(
+    userId: number,
+    entries: RestaurantEntry[],
+  ): Promise<RestaurantEntryResponseDto[]> {
+    const ratings = await this.repository.averageRatings(
+      userId,
+      entries.map((entry) => entry.id),
+    );
+    return entries.map((entry) =>
+      RestaurantEntryResponseDto.from(entry, ratings.get(entry.id) ?? null),
+    );
   }
 }

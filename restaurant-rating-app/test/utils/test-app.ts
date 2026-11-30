@@ -37,7 +37,9 @@ export async function createTestApp(): Promise<TestApp> {
     createUser: async (username, password = 'unused-password') =>
       app.get(UsersRepository).create(username, await hasher.hash(password)),
     tokenFor: async (user) => {
-      const { accessToken } = await app.get(TokenService).issue(String(user.id));
+      const { accessToken } = await app
+        .get(TokenService)
+        .issue(String(user.id));
       return `Bearer ${accessToken}`;
     },
     close: async () => {

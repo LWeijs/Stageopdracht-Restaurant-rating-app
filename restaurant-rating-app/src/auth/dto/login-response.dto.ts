@@ -7,6 +7,9 @@ export class LoginResponseDto {
   @ApiProperty({ enum: ['Bearer'], example: 'Bearer' })
   tokenType: 'Bearer';
 
-  @ApiProperty({ description: 'Lifetime of the access token in seconds', example: 3600 })
+  @ApiProperty({
+    description: 'Lifetime of the access token in seconds',
+    example: 3600,
+  })
   expiresIn: number;
 }

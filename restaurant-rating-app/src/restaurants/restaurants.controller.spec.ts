@@ -59,7 +59,9 @@ describe('RestaurantsController', () => {
   it('GET /restaurants/:id propagates not found', async () => {
     service.findOne.mockRejectedValue(new NotFoundException());
 
-    await expect(controller.findOne(user, 10)).rejects.toThrow(NotFoundException);
+    await expect(controller.findOne(user, 10)).rejects.toThrow(
+      NotFoundException,
+    );
   });
 
   it('PATCH /restaurants/:id updates an entry', async () => {
