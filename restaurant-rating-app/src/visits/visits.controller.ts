@@ -14,6 +14,8 @@ import {
   ApiCreatedResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
+  ApiOperation,
+  ApiParam,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
@@ -31,11 +33,23 @@ export class VisitsController {
   constructor(private readonly visits: VisitsService) {}
 
   @Post('restaurants/:entryId/visits')
+  @ApiOperation({
+    summary: 'Log a visit to a restaurant on your list',
+    description:
+      'The restaurant must be on your list first. A review is optional: `rating` (1-5) and `note` can be left out and added later with PATCH /visits/{id}. `visitedAt` defaults to now and cannot be in the future.',
+  })
+  @ApiParam({
+    name: 'entryId',
+    description:
+      'Id of the entry on your list (the top-level `id` from /restaurants), not `restaurant.id`',
+  })
   @ApiCreatedResponse({ type: VisitResponseDto })
   @ApiBadRequestResponse({
     description: 'Invalid request body or a visit in the future',
   })
-  @ApiNotFoundResponse({ description: 'No such entry on your list' })
+  @ApiNotFoundResponse({
+    description: 'No such entry on your list, or it belongs to another user',
+  })
   create(
     @CurrentUser() user: PublicUser,
     @Param('entryId', ParseIntPipe) entryId: number,
@@ -45,8 +59,19 @@ export class VisitsController {
   }
 
   @Get('restaurants/:entryId/visits')
-  @ApiOkResponse({ type: [VisitResponseDto], description: 'Most recent first' })
-  @ApiNotFoundResponse({ description: 'No such entry on your list' })
+  @ApiOperation({
+    summary: 'List your visits to one restaurant',
+    description: 'Most recent visit first.',
+  })
+  @ApiParam({
+    name: 'entryId',
+    description:
+      'Id of the entry on your list (the top-level `id` from /restaurants), not `restaurant.id`',
+  })
+  @ApiOkResponse({ type: [VisitResponseDto] })
+  @ApiNotFoundResponse({
+    description: 'No such entry on your list, or it belongs to another user',
+  })
   findForEntry(
     @CurrentUser() user: PublicUser,
     @Param('entryId', ParseIntPipe) entryId: number,
@@ -55,14 +80,23 @@ export class VisitsController {
   }
 
   @Get('visits')
-  @ApiOkResponse({ type: [VisitResponseDto], description: 'Most recent first' })
+  @ApiOperation({
+    summary: 'List all your visits',
+    description:
+      'Every visit with its rating, note and restaurant, most recent visit first.',
+  })
+  @ApiOkResponse({ type: [VisitResponseDto] })
   findAll(@CurrentUser() user: PublicUser): Promise<VisitResponseDto[]> {
     return this.visits.findAll(user.id);
   }
 
   @Get('visits/:id')
+  @ApiOperation({ summary: 'Get one visit' })
+  @ApiParam({ name: 'id', description: 'Id of the visit' })
   @ApiOkResponse({ type: VisitResponseDto })
-  @ApiNotFoundResponse({ description: 'No such visit' })
+  @ApiNotFoundResponse({
+    description: 'No such visit, or it belongs to another user',
+  })
   findOne(
     @CurrentUser() user: PublicUser,
     @Param('id', ParseIntPipe) id: number,
@@ -71,11 +105,19 @@ export class VisitsController {
   }
 
   @Patch('visits/:id')
+  @ApiOperation({
+    summary: 'Change a visit or add a review afterwards',
+    description:
+      'Only the fields you send are changed. `null` clears the rating or note. `visitedAt` cannot be in the future.',
+  })
+  @ApiParam({ name: 'id', description: 'Id of the visit' })
   @ApiOkResponse({ type: VisitResponseDto })
   @ApiBadRequestResponse({
     description: 'Invalid request body or a visit in the future',
   })
-  @ApiNotFoundResponse({ description: 'No such visit' })
+  @ApiNotFoundResponse({
+    description: 'No such visit, or it belongs to another user',
+  })
   update(
     @CurrentUser() user: PublicUser,
     @Param('id', ParseIntPipe) id: number,

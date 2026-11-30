@@ -4,6 +4,7 @@ import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiOkResponse,
+  ApiOperation,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
@@ -21,6 +22,11 @@ export class AuthController {
   @Public()
   @Post('login')
   @HttpCode(200)
+  @ApiOperation({
+    summary: 'Log in',
+    description:
+      'Returns a JWT access token. Send it as `Authorization: Bearer <accessToken>` on every other route, or click Authorize. Demo accounts: `test` / `password123` and `demo` / `demo1234` (after `npm run seed`).',
+  })
   @ApiOkResponse({ type: LoginResponseDto })
   @ApiBadRequestResponse({ description: 'Invalid request body' })
   @ApiUnauthorizedResponse({ description: 'Invalid username or password' })
@@ -30,6 +36,7 @@ export class AuthController {
 
   @Get('me')
   @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get the logged-in user' })
   @ApiOkResponse({ type: UserResponseDto })
   @ApiUnauthorizedResponse({ description: 'Missing, invalid or expired token' })
   me(@CurrentUser() user: PublicUser): UserResponseDto {
