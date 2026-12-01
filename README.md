@@ -4,7 +4,7 @@ This is a project for WebIO.
 A personal restaurant rating API: users keep a list of restaurants they want to go to, log their visits and rate them.
 
 Other documents:
-- [`CASUS.md`](CASUS.md): the assignment
+- [`CASUS.md`](CASUS.md): the casus given to Claude Code
 - [`APPROACH.md`](APPROACH.md): my approach and the reasoning behind the data model
 - [`INSTRUCTIONS.md`](INSTRUCTIONS.md): the instructions I gave Claude Code
 - [`diagram/datamodel.puml`](diagram/datamodel.puml): the data model
