@@ -10,9 +10,9 @@ Other documents:
 - [`diagram/datamodel.puml`](diagram/datamodel.puml): the data model
 
 ## Tech stack
-- [NestJS](https://nestjs.com) 12 with TypeScript (ESM, strict mode)
+- [NestJS](https://nestjs.com) 12 with TypeScript
 - TypeORM with SQLite (`better-sqlite3`)
-- `@nestjs/authentication` for JWT login with scrypt-hashed passwords
+- `@nestjs/authentication` for JWT login
 - Swagger (`@nestjs/swagger`) for the API documentation
 - Vitest and Supertest for the component and e2e tests
 
