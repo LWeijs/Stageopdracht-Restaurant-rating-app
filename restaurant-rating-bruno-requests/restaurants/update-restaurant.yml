@@ -1,0 +1,26 @@
+info:
+  name: update restaurant
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: http://localhost:3000/restaurants/1
+  body:
+    type: json
+    data: |-
+      {
+        "status": "want_to_visit_again",
+        "note": "Went there, want to go back",
+        "priority": null
+      }
+  auth:
+    type: bearer
+    token: PASTE_TOKEN_HERE
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

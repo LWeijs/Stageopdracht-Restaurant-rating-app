@@ -1,0 +1,22 @@
+info:
+  name: add visit without review
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/restaurants/5/visits
+  body:
+    type: json
+    data: |-
+      {}
+  auth:
+    type: bearer
+    token: PASTE_TOKEN_HERE
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

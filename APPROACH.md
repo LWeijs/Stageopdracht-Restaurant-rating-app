@@ -46,6 +46,8 @@ At this point I had spent 3 hours.
 
 Last, I also had Claude add testdata with a seed script, updated the README with how to run everything, and improved the swagger docs so the rules of the API are actually visible there.
 
+To try the API by hand I use Bruno instead of curl. The collection in `restaurant-rating-bruno-requests` has a simple, hardcoded request for every endpoint. The real testing is done by the Vitest tests.
+
 ## Architectural decisions
 Some decisions I made along the way, and why.
 

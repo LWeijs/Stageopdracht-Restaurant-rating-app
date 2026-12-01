@@ -1,5 +1,5 @@
 info:
-  name: TestRequest
+  name: me
   type: http
   seq: 2
 
@@ -8,7 +8,7 @@ http:
   url: http://localhost:3000/auth/me
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJpejQ0ZmJ2VV85dDdRc3RQMDRRLVdRIiwic3ViIjoiMyIsImlhdCI6MTc5NTk0NTIwMywiZXhwIjoxNzk1OTQ4ODAzfQ.u7hQO8Z1byqIiygDJrKE1BBzavGFQhMk5DCAc-kShDY
+    token: PASTE_TOKEN_HERE
 
 settings:
   encodeUrl: true

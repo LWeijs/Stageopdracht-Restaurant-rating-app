@@ -59,21 +59,16 @@ The API runs on http://localhost:3000, and the Swagger documentation is at http:
 Both users have Pizza Roma and Sushi Kan on their list, which shows that a restaurant is shared while the entries, visits and average ratings are per user.
 
 ## Using the API
-Log in to get a token:
+The easiest way to try the API is the [Bruno](https://www.usebruno.com) collection in `restaurant-rating-bruno-requests/`:
 
-```bash
-curl -X POST http://localhost:3000/auth/login \
-  -H 'Content-Type: application/json' \
-  -d '{"username": "test", "password": "password123"}'
-```
+1. Start the app and seed the database (see [Getting started](#getting-started)).
+2. In Bruno, open the `restaurant-rating-bruno-requests` folder as a collection.
+3. Run `auth/login` and copy the `accessToken`.
+4. Replace `PASTE_TOKEN_HERE` with that token in the requests you want to use (a find and replace over the folder is quickest).
 
-Send it as a bearer token with every other request:
+The requests are grouped in three folders: `auth`, `restaurants` and `visits`. Everything is hardcoded: the URL is `http://localhost:3000` and the ids come from the test data, so `restaurants/1` is Pizza Roma and `restaurants/5` and `visits/1` belong to Taj Mahal, all for the `test` user. `add restaurant` gives a `409` the second time; `npm run seed` resets the data.
 
-```bash
-curl http://localhost:3000/restaurants -H 'Authorization: Bearer <accessToken>'
-```
-
-In Swagger, click **Authorize** and paste the token.
+You can also use Swagger at http://localhost:3000/docs: log in with `POST /auth/login`, click **Authorize** and paste the `accessToken`.
 
 ### Endpoints
 | Method | Route | Description |
@@ -106,6 +101,11 @@ Component tests sit next to the code in each feature folder and mock the layer b
 
 ## Project structure
 ```
+restaurant-rating-bruno-requests/   Bruno collection
+├── auth/
+├── restaurants/
+└── visits/
+
 restaurant-rating-app/
 ├── src/
 │   ├── auth/          login, JWT provider, /auth routes

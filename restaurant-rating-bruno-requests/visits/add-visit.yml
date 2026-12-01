@@ -1,19 +1,22 @@
 info:
-  name: login
+  name: add visit
   type: http
   seq: 1
 
 http:
   method: POST
-  url: http://localhost:3000/auth/login
+  url: http://localhost:3000/restaurants/5/visits
   body:
     type: json
     data: |-
       {
-        "username": "test",
-        "password": "password123"
+        "visitedAt": "2026-11-20T19:00:00.000Z",
+        "rating": 4,
+        "note": "Still great"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: PASTE_TOKEN_HERE
 
 settings:
   encodeUrl: true

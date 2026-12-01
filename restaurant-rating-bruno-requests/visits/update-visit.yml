@@ -1,0 +1,25 @@
+info:
+  name: update visit
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: http://localhost:3000/visits/1
+  body:
+    type: json
+    data: |-
+      {
+        "rating": 5,
+        "note": "Changed my mind, it was perfect"
+      }
+  auth:
+    type: bearer
+    token: PASTE_TOKEN_HERE
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

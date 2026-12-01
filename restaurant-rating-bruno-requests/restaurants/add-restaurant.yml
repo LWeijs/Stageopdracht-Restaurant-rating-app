@@ -1,0 +1,28 @@
+info:
+  name: add restaurant
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3000/restaurants
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bistro Bruno",
+        "location": "Amsterdam",
+        "cuisine": "French",
+        "note": "Heard good things",
+        "priority": 4
+      }
+  auth:
+    type: bearer
+    token: PASTE_TOKEN_HERE
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
