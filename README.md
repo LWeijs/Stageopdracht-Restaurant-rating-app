@@ -1,5 +1,5 @@
 # Stageopdracht-Restaurant-rating-app
-This is a project for WebbIO.
+This is a project for Webbio.
 
 A personal restaurant rating API: users keep a list of restaurants they want to go to, log their visits and rate them.
 
